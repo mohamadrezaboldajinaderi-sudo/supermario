@@ -135,7 +135,6 @@ class CoinGameView(
     private fun updateGame(dt: Float) {
         if (dt <= 0f) return
         elapsed += dt
-        cloudDrift += dt * 13f
         val speed = 145f + (level - 1) * 32f
         playerX = (playerX + moveDirection * 405f * dt).coerceIn(43f, worldW - 43f)
 
@@ -191,6 +190,7 @@ class CoinGameView(
     }
 
     private fun drawBackground(canvas: Canvas, dt: Float) {
+        cloudDrift += dt * 13f
         paint.shader = LinearGradient(
             0f, 0f, 0f, worldH,
             intArrayOf(Color.rgb(85, 177, 235), Color.rgb(174, 226, 246), Color.rgb(238, 246, 202)),
